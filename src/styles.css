@@ -1,1 +1,41 @@
-/* You can add global styles to this file, and also import other style files */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
+
+:root {
+	color-scheme: dark;
+	font-family: "DM Sans", sans-serif;
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+
+	--color-background: #080f1c;
+	--color-surface: #101a2b;
+	--color-surface-raised: #142137;
+	--color-border: #293a54;
+	--color-text: #eef4ff;
+	--color-text-muted: #9cacc3;
+	--color-primary: #4b8dff;
+	--color-primary-hover: #6aa2ff;
+	--color-error: #ff8f9c;
+
+	--font-body: "DM Sans", sans-serif;
+	--font-heading: "Manrope", sans-serif;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	min-width: 320px;
+	min-height: 100vh;
+	margin: 0;
+	background:
+		radial-gradient(ellipse at 50% 0%, rgb(33 78 145 / 22%), transparent 48%),
+		var(--color-background);
+	color: var(--color-text);
+	font-family: var(--font-body);
+}
+
+button,
+input {
+	font: inherit;
+}
