@@ -1,0 +1,56 @@
+<main class="login">
+  <h1>Entrar na sua conta</h1>
+  <p>Informe suas credenciais para acessar sua estante de livros</p>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <div class="field">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        autocomplete="email"
+        [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+        aria-describedby="email-error"
+      />
+
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <small id="email-error" class="error">
+          @if (form.controls.email.errors?.["required"]) {
+            Informe seu email
+          } @else if (form.controls.email.errors?.["email"]) {
+            Informe um email válido
+          }
+        </small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="password">Senha</label>
+      <input
+        id="password"
+        type="password"
+        formControlName="password"
+        autocomplete="current-password"
+        [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
+        aria-describedby="password-error"
+      />
+
+      @if (form.controls.password.touched && form.controls.password.invalid) {
+        <small id="password-error" class="error">
+          @if (form.controls.password.errors?.["required"]) {
+            Informe sua senha
+          } @else if (form.controls.password.errors?.["minlength"]) {
+            A senha deve ter no mínimo 6 caracteres
+          }
+        </small>
+      }
+    </div>
+
+    <button type="submit">Entrar</button>
+  </form>
+
+  <p class="footer-link">
+    Ainda não tem conta? <a href="/register" routerLink="/register">Cadastre-se</a>
+  </p>
+</main>
