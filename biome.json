@@ -20,7 +20,11 @@
 	},
 	"javascript": {
 		"formatter": {
-			"quoteStyle": "double"
+			"quoteStyle": "double",
+			"semicolons": "always",
+			"lineEnding": "lf",
+			"lineWidth": 120,
+			"trailingCommas": "none"
 		}
 	},
 	"assist": {
