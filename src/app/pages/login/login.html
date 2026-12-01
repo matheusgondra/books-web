@@ -2,6 +2,10 @@
   <h1>Entrar na sua conta</h1>
   <p>Informe suas credenciais para acessar sua estante de livros</p>
 
+  @if (errorMessage()) {
+    <div role="alert" class="error-banner"> {{ errorMessage() }} </div>
+  }
+
   <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
     <div class="field">
       <label for="email">Email</label>
@@ -47,7 +51,13 @@
       }
     </div>
 
-    <button type="submit">Entrar</button>
+    <button type="submit" [disabled]="isLoading()">
+      @if (isLoading()) {
+        Entrando...
+      } @else {
+        Entrar
+      }
+    </button>
   </form>
 
   <p class="footer-link">

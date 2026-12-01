@@ -2,6 +2,10 @@
   <h1>Criar conta</h1>
   <p>Cadastre-se para gerenciar sua estante de livros</p>
 
+  @if (errorMessage()) {
+    <div role="alert" class="error-banner"> {{ errorMessage() }} </div>
+  }
+
   <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
     <div class="field">
       <label for="firstName">Nome</label>
@@ -88,7 +92,13 @@
       }
     </div>
 
-    <button type="submit">Cadastrar</button>
+    <button type="submit" [disabled]="isLoading()">
+      @if (isLoading()) {
+        Cadastrando...
+      } @else {
+        Cadastrar
+      }
+    </button>
   </form>
 
   <p class="footer-link">Já tem conta? <a href="/login" routerLink="/login">Fazer login</a></p>

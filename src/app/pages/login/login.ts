@@ -1,6 +1,7 @@
-import { Component, inject } from "@angular/core";
+import { Component, inject, signal } from "@angular/core";
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { RouterLink } from "@angular/router";
+import { AuthService } from "../../auth.service";
 
 @Component({
 	imports: [ReactiveFormsModule, RouterLink],
@@ -10,11 +11,14 @@ import { RouterLink } from "@angular/router";
 })
 export class Login {
 	private readonly formBuilder = inject(NonNullableFormBuilder);
+	private readonly authService = inject(AuthService);
 
 	protected readonly form = this.formBuilder.group({
 		email: ["", [Validators.required, Validators.email]],
 		password: ["", [Validators.required, Validators.minLength(6)]]
 	});
+	protected readonly isLoading = signal(false);
+	protected readonly errorMessage = signal<string | null>(null);
 
 	protected onSubmit(): void {
 		if (this.form.invalid) {
@@ -22,7 +26,21 @@ export class Login {
 			return;
 		}
 
+		this.isLoading.set(true);
+		this.errorMessage.set(null);
+
 		const payload = this.form.getRawValue();
-		console.log("Dados do formulário:", payload);
+		this.authService.login(payload).subscribe({
+			next: (response) => {
+				console.log("Login successful:", response);
+			},
+			error: () => {
+				this.errorMessage.set("Email ou senha incorretos");
+				this.isLoading.set(false);
+			},
+			complete: () => {
+				this.isLoading.set(false);
+			}
+		});
 	}
 }
