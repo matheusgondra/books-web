@@ -57,6 +57,12 @@ export class AuthService {
 		);
 	}
 
+	logout(): void {
+		localStorage.removeItem("accessToken");
+		this.token.set(null);
+		this.currentUser.set(null);
+	}
+
 	private mapRegisterError(error: HttpErrorResponse): RegisterErrorResponse {
 		return {
 			status: error.status,

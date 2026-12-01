@@ -1,0 +1,84 @@
+<main class="dashboard">
+	<header class="dashboard-header">
+		<a class="brand" routerLink="/" href="/">
+			<app-logo />
+			<span>Estante de Livros</span>
+		</a>
+		<button class="logout-button" type="button" (click)="logout()">Sair</button>
+	</header>
+
+	<section class="welcome" aria-labelledby="dashboard-title">
+		<div>
+			<p class="eyebrow">SUA BIBLIOTECA PESSOAL</p>
+			<h1 id="dashboard-title">Sua estante</h1>
+			<p class="welcome-copy">Acompanhe os livros que fazem parte da sua coleção.</p>
+		</div>
+		<div class="collection-count">
+			<strong>{{ totalBooks() }}</strong>
+			<span>{{ totalBooks() === 1 ? "livro" : "livros" }} na coleção</span>
+		</div>
+	</section>
+
+	<section class="collection" aria-labelledby="collection-title">
+		<div class="section-heading">
+			<div>
+				<h2 id="collection-title">Minha coleção</h2>
+				@if (page()) {
+					<p>{{ totalBooks() }} {{ totalBooks() === 1 ? "livro" : "livros" }} cadastrados</p>
+				}
+			</div>
+			@if (page() && page()!.totalPages > 1) {
+				<p class="page-count">Página {{ page()!.number + 1 }} de {{ page()!.totalPages }}</p>
+			}
+		</div>
+
+		@if (isLoading()) {
+			<p class="status-message" role="status">Carregando sua estante...</p>
+		} @else if (errorMessage()) {
+			<div class="error-state" role="alert">
+				<p>{{ errorMessage() }}</p>
+				<button
+					class="error-action"
+					type="button"
+					(click)="loadBooks(requestedPage())"
+				>
+					Tentar novamente
+				</button>
+			</div>
+		} @else if (books().length === 0) {
+			<div class="empty-state">
+				<span class="empty-icon" aria-hidden="true">00</span>
+				<h3>Sua estante está esperando pelo primeiro livro</h3>
+				<p>Quando houver livros na sua coleção, eles aparecerão aqui.</p>
+			</div>
+		} @else {
+			<ul class="book-grid">
+				@for (book of books(); track book.id) {
+					<li class="book-card">
+						<div class="book-mark" aria-hidden="true">{{ book.title.charAt(0).toUpperCase() }}</div>
+						<div class="book-info">
+							<h3>{{ book.title }}</h3>
+							<p class="book-author">{{ book.author }}</p>
+							<p class="book-pages">{{ book.pages }} páginas</p>
+						</div>
+					</li>
+				}
+			</ul>
+
+			@if (page() && page()!.totalPages > 1) {
+				<nav class="pagination" aria-label="Navegação da coleção">
+					<button type="button" (click)="previousPage()" [disabled]="page()!.number === 0">
+						Anterior
+					</button>
+					<button
+						type="button"
+						(click)="nextPage()"
+						[disabled]="page()!.number + 1 >= page()!.totalPages"
+					>
+						Próxima
+					</button>
+				</nav>
+			}
+		}
+	</section>
+</main>
