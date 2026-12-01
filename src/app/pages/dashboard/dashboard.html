@@ -27,9 +27,14 @@
 					<p>{{ totalBooks() }} {{ totalBooks() === 1 ? "livro" : "livros" }} cadastrados</p>
 				}
 			</div>
-			@if (page() && page()!.totalPages > 1) {
-				<p class="page-count">Página {{ page()!.number + 1 }} de {{ page()!.totalPages }}</p>
-			}
+			<div class="section-actions">
+				@if (page() && page()!.totalPages > 1) {
+					<p class="page-count">Página {{ page()!.number + 1 }} de {{ page()!.totalPages }}</p>
+				}
+				<a class="logout-button add-book" href="/books/new" routerLink="/books/new">
+					Adicionar livro
+				</a>
+			</div>
 		</div>
 
 		@if (isLoading()) {

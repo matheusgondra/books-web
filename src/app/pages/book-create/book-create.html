@@ -1,0 +1,143 @@
+<main class="book-create">
+	<section class="book-create-card" aria-labelledby="book-create-title">
+		<a class="back-link" href="/dashboard" routerLink="/dashboard">Voltar para a estante</a>
+		<h1 id="book-create-title">Adicionar livro</h1>
+		<p class="intro">Preencha os dados para incluir um livro na sua coleção.</p>
+
+		@if (errorMessage()) {
+			<div class="error-banner" role="alert">{{ errorMessage() }}</div>
+		}
+
+		<form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+			<div class="field">
+				<label for="title">Título</label>
+				<input
+					id="title"
+					type="text"
+					formControlName="title"
+					autocomplete="off"
+					[attr.aria-invalid]="form.controls.title.touched && form.controls.title.invalid"
+					[attr.aria-describedby]="form.controls.title.touched && form.controls.title.invalid ? 'title-error' : null"
+				/>
+				@if (form.controls.title.touched && form.controls.title.invalid) {
+					<small id="title-error" class="field-error">Informe o título do livro.</small>
+				}
+			</div>
+
+			<div class="field">
+				<label for="authorId">Autor</label>
+				@if (isLoadingAuthors()) {
+					<p class="author-status" role="status">Carregando autores...</p>
+				} @else if (authorLoadError()) {
+					<div class="author-load-error" role="alert">
+						<p>{{ authorLoadError() }}</p>
+						<button type="button" class="text-button" (click)="loadAuthors()">Tentar novamente</button>
+					</div>
+				} @else {
+					<select
+						id="authorId"
+						formControlName="authorId"
+						[attr.aria-invalid]="form.controls.authorId.touched && form.controls.authorId.invalid"
+						[attr.aria-describedby]="form.controls.authorId.touched && form.controls.authorId.invalid ? 'author-error' : null"
+					>
+						<option value="">Selecione um autor</option>
+						@for (author of authors(); track author.id) {
+							<option [value]="author.id">{{ author.name }}</option>
+						}
+					</select>
+					@if (form.controls.authorId.touched && form.controls.authorId.invalid) {
+						<small id="author-error" class="field-error">Selecione um autor cadastrado.</small>
+					}
+				}
+				<button
+					type="button"
+					class="text-button"
+					[disabled]="isLoadingAuthors() || isSavingAuthor()"
+					(click)="toggleAuthorForm()"
+				>
+					{{ isCreatingAuthor() ? "Cancelar cadastro de autor" : "Cadastrar novo autor" }}
+				</button>
+
+				@if (isCreatingAuthor()) {
+					<div class="author-form" [formGroup]="authorForm">
+						<div class="field">
+							<label for="newAuthorName">Nome do novo autor</label>
+							<input
+								id="newAuthorName"
+								type="text"
+								formControlName="name"
+								autocomplete="off"
+								(keydown.enter)="$event.preventDefault(); createAuthor()"
+								[attr.aria-invalid]="authorForm.controls.name.touched && authorForm.controls.name.invalid"
+								[attr.aria-describedby]="authorForm.controls.name.touched && authorForm.controls.name.invalid ? 'new-author-error' : null"
+							/>
+							@if (authorForm.controls.name.touched && authorForm.controls.name.invalid) {
+								<small id="new-author-error" class="field-error">Informe o nome do autor.</small>
+							}
+						</div>
+						@if (authorErrorMessage()) {
+							<div class="error-banner" role="alert">{{ authorErrorMessage() }}</div>
+						}
+						<button type="button" [disabled]="isSavingAuthor()" (click)="createAuthor()">
+							@if (isSavingAuthor()) {
+								Cadastrando autor...
+							} @else {
+								Salvar autor
+							}
+						</button>
+					</div>
+				}
+			</div>
+
+			<div class="field">
+				<label for="isbn">ISBN</label>
+				<input
+					id="isbn"
+					type="text"
+					formControlName="isbn"
+					autocomplete="off"
+					[attr.aria-invalid]="form.controls.isbn.touched && form.controls.isbn.invalid"
+					[attr.aria-describedby]="form.controls.isbn.touched && form.controls.isbn.invalid ? 'isbn-error' : null"
+				/>
+				@if (form.controls.isbn.touched && form.controls.isbn.invalid) {
+					<small id="isbn-error" class="field-error">Informe o ISBN do livro.</small>
+				}
+			</div>
+
+			<div class="field">
+				<label for="pages">Número de páginas</label>
+				<input
+					id="pages"
+					type="number"
+					min="10"
+					step="1"
+					formControlName="pages"
+					[attr.aria-invalid]="form.controls.pages.touched && form.controls.pages.invalid"
+					[attr.aria-describedby]="form.controls.pages.touched && form.controls.pages.invalid ? 'pages-error' : null"
+				/>
+				@if (form.controls.pages.touched && form.controls.pages.invalid) {
+					<small id="pages-error" class="field-error">
+						@if (form.controls.pages.errors?.["required"]) {
+							Informe o número de páginas.
+						} @else if (form.controls.pages.errors?.["min"]) {
+							O livro deve ter pelo menos 10 páginas.
+						} @else {
+							Informe um número inteiro de páginas.
+						}
+					</small>
+				}
+			</div>
+
+			<div class="form-actions">
+				<a href="/dashboard" routerLink="/dashboard">Cancelar</a>
+				<button type="submit" [disabled]="isSaving()">
+					@if (isSaving()) {
+						Cadastrando...
+					} @else {
+						Adicionar livro
+					}
+				</button>
+			</div>
+		</form>
+	</section>
+</main>

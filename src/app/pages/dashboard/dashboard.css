@@ -126,7 +126,7 @@
 
 .section-heading {
 	display: flex;
-	align-items: flex-end;
+	align-items: center;
 	justify-content: space-between;
 	gap: 1rem;
 	margin-bottom: 1.5rem;
@@ -142,10 +142,16 @@
 		color: var(--color-text-muted);
 		font-size: 0.85rem;
 	}
+}
 
-	.page-count {
-		white-space: nowrap;
-	}
+.section-actions {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+
+.add-book {
+	text-decoration: none;
 }
 
 .book-grid {
@@ -197,10 +203,6 @@
 		margin: 0.4rem 0 0;
 		color: var(--color-text-muted);
 		font-size: 0.85rem;
-	}
-
-	.book-pages {
-		font-size: 0.78rem;
 	}
 }
 
