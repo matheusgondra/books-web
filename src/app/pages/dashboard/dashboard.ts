@@ -1,14 +1,14 @@
+import { NgOptimizedImage } from "@angular/common";
 import type { HttpErrorResponse } from "@angular/common/http";
 import { Component, computed, inject, signal } from "@angular/core";
 import { Router, RouterLink } from "@angular/router";
 import { AuthService } from "../../auth.service";
-import { AppLogo } from "../../components/app-logo/app-logo";
 import { type Book, LibraryService, type PageMetadata } from "../../library.service";
 
 const PAGE_SIZE = 8;
 
 @Component({
-	imports: [AppLogo, RouterLink],
+	imports: [NgOptimizedImage, RouterLink],
 	selector: "app-dashboard",
 	styleUrl: "./dashboard.css",
 	templateUrl: "./dashboard.html"

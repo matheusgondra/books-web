@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+	<defs>
+		<linearGradient id="logo-gradient" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#8db9ff" />
+			<stop offset="1" stop-color="#4b8dff" />
+		</linearGradient>
+		<filter id="logo-glow" x="-50%" y="-50%" width="200%" height="200%">
+			<feGaussianBlur stdDeviation="8" />
+		</filter>
+	</defs>
+	<path
+		d="M0 10 40 15 50 20 60 15 100 10V90L60 85 50 90 40 85 0 90Z"
+		fill="#4b8dff"
+		opacity=".22"
+		filter="url(#logo-glow)"
+	/>
+	<path
+		d="M0 10 40 15 50 20 60 15 100 10V90L60 85 50 90 40 85 0 90Z"
+		fill="url(#logo-gradient)"
+		stroke="#4b8dff"
+		stroke-opacity=".35"
+	/>
+	<path d="M50 20V90" stroke="#0c1930" stroke-width="5" />
+</svg>

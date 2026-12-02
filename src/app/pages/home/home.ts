@@ -1,9 +1,9 @@
+import { NgOptimizedImage } from "@angular/common";
 import { Component } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import { AppLogo } from "../../components/app-logo/app-logo";
 
 @Component({
-	imports: [RouterLink, AppLogo],
+	imports: [NgOptimizedImage, RouterLink],
 	selector: "app-home",
 	styleUrl: "./home.css",
 	templateUrl: "./home.html"

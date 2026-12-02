@@ -28,6 +28,11 @@
 	text-decoration: none;
 }
 
+.brand-logo {
+	width: 3.5rem;
+	height: 3.5rem;
+}
+
 .logout-button,
 .pagination button,
 .error-state button {
